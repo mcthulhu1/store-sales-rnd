@@ -1,29 +1,57 @@
 # Store Sales: прогноз продаж на 16 дней
 
-ДЗ №1 и ДЗ №2 по курсу «R&D в ML», ИТМО. Ширяев Илья, M4150.
+Курс «R&D в ML», ИТМО. Ширяев Илья, M4150. Соревнование: [Store Sales - Time Series Forecasting](https://www.kaggle.com/competitions/store-sales-time-series-forecasting)
 
-Этот README - отчет по ДЗ №1 (постановка, baseline, протокол валидации). Отчет по ДЗ №2 (улучшения, трекинг, абляции) - в [HW2.md](HW2.md).
+## Итог проекта
 
-Соревнование: [Store Sales - Time Series Forecasting](https://www.kaggle.com/competitions/store-sales-time-series-forecasting)
+Прогноз продаж 1782 рядов (54 магазина x 33 категории) на 16 дней, метрика RMSLE, 4 временных фолда по 16 дней (13.06-15.08.2017).
+
+- LightGBM на лагах от 16 дней, календаре и промо: RMSLE 0.3989 против 0.4824 у лучшего наивного прогноза, на 17.3% меньше, на всех фолдах и seed.
+- Итоговая модель E2_calendar (+ длинные выходные, местные праздники, дни после зарплаты): 0.39806, лучше baseline на 0.20%, на всех 3 seed. Малый положительный эффект на выбранных фолдах, устойчивость не доказана: по фолдам не значим, на Linux критерий не проходит. Без группы `long_weekend` качество хуже E2 на всех seed, но чистый вклад календаря не выделен (абляция в финале).
+- Годовая сезонность (`lag_364`) не помогла.
+
+| документ | что внутри |
+|---|---|
+| [REPORT.md](REPORT.md) | **итоговый отчет**: вопросы, методология, результаты, угрозы валидности, воспроизводимость |
+| [MODEL_CARD.md](MODEL_CARD.md) | описание итоговой модели: назначение, данные, качество по срезам, риски |
+| [presentation/](presentation/) | итоговая презентация |
+| этот README, ниже | ДЗ №1: постановка, EDA, baseline, протокол оценки |
+| [HW2.md](HW2.md) | ДЗ №2: гипотезы, эксперименты, трекинг, абляции |
+| [HW3.md](HW3.md) | ДЗ №3: анализ ошибок, срезы, устойчивость, ограничения |
+
+**Структура:** `src/` - код (признаки, обучение, анализ ДЗ №1-3), `scripts/` - запуск, `configs/` - конфиги (`hw2/`, `hw3/`, `final/`), `outputs/` - результаты и графики по ДЗ.
 
 ## Как запустить
 
-Нужен Python 3.11 или 3.12. Зависимости зафиксированы в `pyproject.toml` и `uv.lock` (менеджер пакетов [uv](https://docs.astral.sh/uv/)).
+Проверено: macOS (Apple M2 Pro) с Python 3.11.14 и Linux aarch64 в Docker с Python 3.11.14 и 3.12.10 (REPORT.md, раздел 12). Windows не проверялся, там - через WSL. Зависимости зафиксированы в `pyproject.toml` и `uv.lock` (менеджер пакетов [uv](https://docs.astral.sh/uv/), установка: `brew install uv` или `pip install uv`).
 
 ```bash
-uv sync                # создаст .venv и поставит зависимости из uv.lock
+git clone -b final https://github.com/mcthulhu1/store-sales-rnd.git && cd store-sales-rnd
+brew install libomp    # только macOS: LightGBM без OpenMP не загружается
+uv sync --frozen       # создаст .venv и поставит зависимости ровно из uv.lock
 ```
 
 Без uv: `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt` (`requirements.txt` выгружен из `uv.lock`).
 
-Данные: на Kaggle во вкладке Data нажать Download All и распаковать csv в `data/raw/`.
+Данные: на Kaggle во вкладке Data нажать Download All (нужен аккаунт и согласие с правилами соревнования) и распаковать 7 csv в `data/raw/`. md5 файлов - в `configs/data_md5.json`, `scripts/reproduce.sh` их проверяет.
+
+**Итоговый результат одной командой** (около 3 мин): заново обучает baseline и итоговую модель на 3 seed и сверяет с ДЗ №2, итог - `outputs/final/reproduce_check.csv` (REPORT.md, раздел 12).
 
 ```bash
-uv run bash scripts/run_baseline.sh                 # конфиг по умолчанию configs/baseline.yaml
+uv run --frozen bash scripts/reproduce.sh
+uv run --frozen python scripts/final_ablation.py   # абляция итоговой модели, после reproduce.sh
+bash scripts/reproduce_docker.sh                    # та же проверка в Linux-контейнере (нужен Docker)
+bash presentation/build.sh                          # PDF презентации (нужен Google Chrome)
+```
+
+Скрипты ДЗ (перезаписывают закоммиченные результаты в `outputs/`):
+
+```bash
+uv run bash scripts/run_baseline.sh                 # ДЗ №1, конфиг по умолчанию configs/baseline.yaml
 uv run bash scripts/run_baseline.sh configs/my.yaml # другой конфиг
 ```
 
-Скрипт по очереди запускает:
+`run_baseline.sh` по очереди запускает:
 - `src/eda.py` - короткий EDA, результат в `outputs/eda.json` и `outputs/plots/`;
 - `src/train.py` - обучение и валидация на 4 фолдах, результат в `outputs/results_*.csv`, запись запусков в MLflow;
 - `src/evaluate.py` - анализ ошибок на последнем фолде, результат в `outputs/errors_*.csv` и графики.
@@ -34,14 +62,22 @@ uv run bash scripts/run_baseline.sh configs/my.yaml # другой конфиг
 uv run bash scripts/run_hw2.sh
 ```
 
-Все параметры лежат в `configs/baseline.yaml`, копия использованного конфига сохраняется в `outputs/config_used.json`. Полный прогон занимает около 30 секунд. LightGBM запускается с `deterministic: true` и фиксированным `seed`, поэтому повторный прогон дает те же цифры.
+Все параметры лежат в `configs/baseline.yaml`, копия использованного конфига сохраняется в `outputs/config_used.json`. Полный прогон занимает около 30 секунд. LightGBM запускается с `deterministic: true` и фиксированным `seed`, поэтому повторный прогон на той же платформе дает те же цифры. На другой платформе точное совпадение не гарантировано (REPORT.md, раздел 12).
+
+ДЗ №3: `uv run bash scripts/run_hw3.sh` (подробно - HW3.md).
 
 **Качество кода:** линтер и форматтер ruff (настройки в `pyproject.toml`), хук pre-commit:
 
 ```bash
-uv run ruff check src && uv run ruff format --check src
+uv run ruff check scripts && uv run ruff format --check scripts
 uv run pre-commit install   # ruff будет проверять код перед каждым коммитом
 ```
+
+Код финала (`scripts/`) проходит ruff. В `src/` ruff находит две длинные строки из ДЗ №2 (`src/compare.py:131`, `src/train.py:229`): код сданных ДЗ я после сдачи не меняю.
+
+---
+
+Дальше - отчет по ДЗ №1.
 
 ### Трекинг экспериментов (MLflow)
 

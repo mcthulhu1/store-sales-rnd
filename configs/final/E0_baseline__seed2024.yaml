@@ -1,0 +1,7 @@
+# Финал: повторное обучение E0_baseline (seed 2024) для проверки воспроизводимости (scripts/reproduce.sh).
+# Модель и признаки - как в ДЗ №2 (base); меняются только каталог результатов и база MLflow.
+base: ../hw2/E0_baseline__seed2024.yaml
+output_dir: outputs/final/reproduce/E0_baseline/seed2024
+mlflow:
+  tracking_uri: sqlite:///outputs/final/mlflow.db
+  experiment: store-sales-final

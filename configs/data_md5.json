@@ -1,0 +1,13 @@
+{
+  "source": "https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data",
+  "dir": "data/raw",
+  "md5": {
+    "holidays_events.csv": "6a71fe2fb783e8e6758a53d417b75872",
+    "oil.csv": "4767ef51a4ff57e65538afa9b1c5e1b5",
+    "sample_submission.csv": "28b7578c90501ff04c3467e76c2b2e3c",
+    "stores.csv": "8414fbafbc7dcb33498d1a3c0cf2fda6",
+    "test.csv": "c83f62c8bce75a3cb0a246b01fe29256",
+    "train.csv": "b84434bf8eede5345ec04e41dfe9d86e",
+    "transactions.csv": "db5fa89caf46386aba0ed5bad7a403c7"
+  }
+}
