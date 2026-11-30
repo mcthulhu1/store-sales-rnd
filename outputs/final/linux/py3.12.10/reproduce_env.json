@@ -14,9 +14,10 @@
     "reference_platform": false
   },
   "git": {
-    "commit": "no-git",
+    "commit": "2cc26591c35d7e549b361833e3ead87c37d8cf4b",
     "dirty": null,
     "changed_files": [],
+    "source": "SOURCE_COMMIT",
     "allow_dirty": false
   },
   "data_md5": {
@@ -44,14 +45,14 @@
     "E2_calendar": 0.3984047942622129
   },
   "train_seconds": {
-    "E0_baseline/seed7": 22.8,
-    "E0_baseline/seed42": 22.3,
-    "E0_baseline/seed2024": 22.6,
-    "E2_calendar/seed7": 23.9,
-    "E2_calendar/seed42": 24.8,
-    "E2_calendar/seed2024": 26.1
+    "E0_baseline/seed7": 28.0,
+    "E0_baseline/seed42": 24.9,
+    "E0_baseline/seed2024": 25.5,
+    "E2_calendar/seed7": 27.3,
+    "E2_calendar/seed42": 32.7,
+    "E2_calendar/seed2024": 31.3
   },
-  "total_seconds": 163.8,
+  "total_seconds": 192.6,
   "required_passed": true,
   "all_passed": false
 }
