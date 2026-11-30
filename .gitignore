@@ -14,3 +14,10 @@ outputs/hw3/predictions/
 outputs/hw3/models/
 # быстрая проверка ДЗ №3 (--output-dir outputs/hw3_smoke)
 outputs/hw3_smoke/
+# финал: результаты отдельных запусков, MLflow и логи пересоздают scripts/reproduce.sh и
+# scripts/final_ablation.py; в git - сводки, таблица проверки воспроизводимости и модель для MODEL_CARD.md
+outputs/final/reproduce/
+outputs/final/ablation/
+outputs/final/logs/
+outputs/final/mlflow*.db
+outputs/final/mlartifacts*/

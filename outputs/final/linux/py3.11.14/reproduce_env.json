@@ -1,0 +1,58 @@
+{
+  "environment": {
+    "system": "Linux",
+    "release": "7.0.12-linuxkit",
+    "machine": "aarch64",
+    "cpu": "",
+    "cpu_count": 10,
+    "python": "3.11.14",
+    "lightgbm": "4.6.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "mlflow": "3.18.0",
+    "pyyaml": "6.0.3",
+    "reference_platform": false
+  },
+  "git": {
+    "commit": "2cc26591c35d7e549b361833e3ead87c37d8cf4b",
+    "dirty": null,
+    "changed_files": [],
+    "source": "SOURCE_COMMIT",
+    "allow_dirty": false
+  },
+  "data_md5": {
+    "holidays_events.csv": "6a71fe2fb783e8e6758a53d417b75872",
+    "oil.csv": "4767ef51a4ff57e65538afa9b1c5e1b5",
+    "sample_submission.csv": "28b7578c90501ff04c3467e76c2b2e3c",
+    "stores.csv": "8414fbafbc7dcb33498d1a3c0cf2fda6",
+    "test.csv": "c83f62c8bce75a3cb0a246b01fe29256",
+    "train.csv": "b84434bf8eede5345ec04e41dfe9d86e",
+    "transactions.csv": "db5fa89caf46386aba0ed5bad7a403c7"
+  },
+  "tolerances": {
+    "naive": 1e-12,
+    "lightgbm_exact": 1e-09,
+    "lightgbm_other_platform": 0.002
+  },
+  "reference_platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.11.14",
+    "lightgbm": "4.6.0"
+  },
+  "rmsle_mean_lightgbm": {
+    "E0_baseline": 0.3991014180815631,
+    "E2_calendar": 0.3984047942622129
+  },
+  "train_seconds": {
+    "E0_baseline/seed7": 23.2,
+    "E0_baseline/seed42": 22.3,
+    "E0_baseline/seed2024": 23.4,
+    "E2_calendar/seed7": 27.4,
+    "E2_calendar/seed42": 26.8,
+    "E2_calendar/seed2024": 25.8
+  },
+  "total_seconds": 173.1,
+  "required_passed": true,
+  "all_passed": false
+}

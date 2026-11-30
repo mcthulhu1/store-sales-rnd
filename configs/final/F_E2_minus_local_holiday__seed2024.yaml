@@ -1,0 +1,10 @@
+# Финал: абляция итоговой модели E2_calendar (seed 2024) - без группы local_holiday.
+# Итоговая модель по результату абляции не меняется: это только оценка вклада групп (REPORT.md).
+base: ../hw2/E2_calendar__seed2024.yaml
+experiment_id: F_E2_minus_local_holiday
+hypothesis: "вклад группы local_holiday в E2_calendar"
+extra_features: [long_weekend, payday]
+output_dir: outputs/final/ablation/F_E2_minus_local_holiday/seed2024
+mlflow:
+  tracking_uri: sqlite:///outputs/final/mlflow_ablation.db
+  experiment: store-sales-final-ablation
